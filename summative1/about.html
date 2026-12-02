@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About &amp; Credits — ALCHEConnect</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav-container" aria-label="Main Navigation">
+      <a href="index.html" class="brand">✨ ALCHEConnect</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explore.html">Explore</a></li>
+        <li><a href="my-activities.html">My Activities <span class="badge-count shortlist-count">0</span></a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="about.html" class="active" aria-current="page">About</a></li>
+        <li><button type="button" id="theme-toggle" class="btn btn-outline">☀️ Light Mode</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="detail-card" aria-labelledby="about-heading">
+      <h1 id="about-heading">About ALCHEConnect &amp; Our Team 💻🌴</h1>
+      <img src="Gallery7.jpg" alt="University Culinary & Baking Club students decorating cupcakes with a tiny chef hamster" class="about-hero-img">
+      <p style="margin-bottom: 1rem;">
+        <strong>ALCHEConnect</strong> was built by a 4-student BSc Software Engineering team in Mauritius to help incoming students discover campus clubs, weekend trails, and peaceful solo recharge spots in one accessible portal.
+      </p>
+
+      <h2>Team Member Roles 👥</h2>
+      <ul style="margin: 0.5rem 0 1.25rem 1.25rem; color: var(--muted);">
+        <li><strong>Member 1 (UI, Layout &amp; Accessibility Lead):</strong> Shared navigation, rich footer, responsive Flexbox/Grid styles, keyboard focus states, Home &amp; About pages.</li>
+        <li><strong>Member 2 (Activity Data &amp; Smart Search Lead):</strong> Fictional campus dataset and safe Regular Expression search, highlighting, and whitespace cleanup.</li>
+        <li><strong>Member 3 (Browse, Details &amp; Shortlist Lead):</strong> Category filtering, sorting, dynamic Details view, and <code>localStorage</code> shortlist counter.</li>
+        <li><strong>Member 4 (Form Validation, QA &amp; Docs Lead):</strong> Regex validation on Register &amp; Contact forms, edge-case test checklist, and GitHub Pages deployment.</li>
+      </ul>
+
+      <h2>Sources &amp; AI Tool Acknowledgements 📚</h2>
+      <ul style="margin: 0.5rem 0 1.25rem 1.25rem; color: var(--muted);">
+        <li><strong>Custom Campus Illustrations:</strong> Generated using Google Gemini Image Generation (December 2, 2026) for fictional ALCHEConnect student activity cards, hero banner, and campus snapshot gallery.</li>
+        <li><strong>Web Standards &amp; Accessibility Guidance:</strong> MDN Web Docs (<a href="https://developer.mozilla.org/" target="_blank" rel="noopener">developer.mozilla.org</a>) and W3C WAI Accessibility Guidelines (<a href="https://www.w3.org/WAI/" target="_blank" rel="noopener">w3.org/WAI</a>), accessed December 2, 2026.</li>
+      </ul>
+    </section>
+
+    <section class="form-card" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact the Student Portal Team 📬</h2>
+      <form id="contact-form" novalidate>
+        <div class="form-group">
+          <label for="contact-email">Your Campus Email</label>
+          <input type="email" id="contact-email" placeholder="e.g., f.dushime@alustudent.com" required>
+          <div id="contact-email-error" class="error-msg" aria-live="polite"></div>
+        </div>
+        <div class="form-group">
+          <label for="contact-msg">Your Message or Activity Suggestion</label>
+          <textarea id="contact-msg" rows="3" placeholder="Suggest a new campus activity or ask a question..."></textarea>
+        </div>
+        <button type="submit" class="btn">Send Message ✉️</button>
+      </form>
+      <div id="contact-result" class="success-banner" aria-live="polite" hidden></div>
+    </section>
+  </main>
+
+  <!-- Rich Multi-Column Footer -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3 class="footer-brand">✨ ALCHEConnect</h3>
+        <p>Your student-friendly campus discovery portal for clubs, weekend trails, workshops, and peaceful solo recharge spots in Mauritius.</p>
+        <p class="footer-note">🌴 Built for Incoming Students • Browser-Only Prototype</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">🏠 Home &amp; Featured</a></li>
+          <li><a href="explore.html">🔍 Explore Activities</a></li>
+          <li><a href="my-activities.html">⭐ My Shortlist (<span class="shortlist-count">0</span>)</a></li>
+          <li><a href="register.html">✉️ Register Interest</a></li>
+          <li><a href="about.html">👥 About &amp; Credits</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Discover by Vibe</h4>
+        <ul class="footer-links">
+          <li><a href="explore.html">💻 Tech &amp; Innovation</a></li>
+          <li><a href="explore.html">🎭 Culture &amp; Leadership</a></li>
+          <li><a href="explore.html">🌿 Wellness &amp; Outdoors</a></li>
+          <li><a href="explore.html">🎧 Solo Study &amp; Chill Spots</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Campus Help &amp; Accessibility</h4>
+        <ul class="footer-links">
+          <li>📍 Student Experience Hub, Pamplemousses</li>
+          <li>📧 <a href="mailto:support@alcheconnect.edu">support@alcheconnect.edu</a></li>
+          <li>⌨️ Keyboard-Friendly &amp; Reduced-Motion Safe</li>
+          <li>🔒 Fictional Sample Data Only (No Real Accounts)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 ALCHEConnect Student Portal • Created by Team ALCHEConnect (BSE Front-End Web Development).</p>
+    </div>
+  </footer>
+
+  <script src="ui-home.js"></script>
+  <script src="data.js"></script>
+  <script src="regex-utils.js"></script>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

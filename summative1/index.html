@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALCHEConnect — Discover Campus Life</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav-container" aria-label="Main Navigation">
+      <a href="index.html" class="brand">✨ ALCHEConnect</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+        <li><a href="explore.html">Explore</a></li>
+        <li><a href="my-activities.html">My Activities <span class="badge-count shortlist-count">0</span></a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><button type="button" id="theme-toggle" class="btn btn-outline">☀️ Light Mode</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Welcome Banner -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <img src="Header Banner.jpg" alt="Sunny university campus quad with students, laptops, banners, and a friendly lion mascot">
+      <div class="hero-content">
+        <h1 id="hero-heading">Welcome to ALCHEConnect! 🌴✨</h1>
+        <p>Discover campus clubs, weekend trails, cozy solo study nooks, and creative workshops built for incoming students.</p>
+        <div class="hero-actions">
+          <a href="explore.html" class="btn">Explore All Activities 🚀</a>
+          <a href="my-activities.html" class="btn btn-outline">View My Shortlist (<span class="shortlist-count">0</span>)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Activities -->
+    <section aria-labelledby="featured-heading">
+      <h2 id="featured-heading">Featured Campus Activities &amp; Solo Spots 🌟</h2>
+      <p style="color: var(--muted); margin-bottom: 1rem;">Click <strong>Read More ✨</strong> on any card to peek at the full story, or save it to your personal shortlist.</p>
+      <div id="featured-grid" class="cards-grid"></div>
+    </section>
+
+    <!-- Interactive 6-Image Campus Life Snapshot Gallery -->
+    <section aria-labelledby="gallery-heading">
+      <h2 id="gallery-heading">Campus Life Snapshot Gallery 📸</h2>
+      <p style="color: var(--muted); margin-bottom: 1rem;">Click any scene below to spotlight moments around our Mauritian campus!</p>
+      <div class="spotlight-box">
+        <img id="spotlight-img" src="Gallery1.jpg" alt="Sunset Campus Quad Hangout">
+        <p id="spotlight-caption"><strong>Sunset Campus Quad Hangout</strong> — Relaxing under Mauritian palm trees and string lights after class.</p>
+      </div>
+      <div id="gallery-thumbs" class="gallery-grid" role="group" aria-label="Campus photo thumbnails"></div>
+    </section>
+  </main>
+
+  <!-- Rich Multi-Column Footer -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3 class="footer-brand">✨ ALCHEConnect</h3>
+        <p>Your student-friendly campus discovery portal for clubs, weekend trails, workshops, and peaceful solo recharge spots in Mauritius.</p>
+        <p class="footer-note">🌴 Built for Incoming Students • Browser-Only Prototype</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">🏠 Home &amp; Featured</a></li>
+          <li><a href="explore.html">🔍 Explore Activities</a></li>
+          <li><a href="my-activities.html">⭐ My Shortlist (<span class="shortlist-count">0</span>)</a></li>
+          <li><a href="register.html">✉️ Register Interest</a></li>
+          <li><a href="about.html">👥 About &amp; Credits</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Discover by Vibe</h4>
+        <ul class="footer-links">
+          <li><a href="explore.html">💻 Tech &amp; Innovation</a></li>
+          <li><a href="explore.html">🎭 Culture &amp; Leadership</a></li>
+          <li><a href="explore.html">🌿 Wellness &amp; Outdoors</a></li>
+          <li><a href="explore.html">🎧 Solo Study &amp; Chill Spots</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Campus Help &amp; Accessibility</h4>
+        <ul class="footer-links">
+          <li>📍 Student Experience Hub, Pamplemousses</li>
+          <li>📧 <a href="mailto:support@alcheconnect.edu">support@alcheconnect.edu</a></li>
+          <li>⌨️ Keyboard-Friendly &amp; Reduced-Motion Safe</li>
+          <li>🔒 Fictional Sample Data Only (No Real Accounts)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 ALCHEConnect Student Portal • Created by Team ALCHEConnect (BSE Front-End Web Development).</p>
+    </div>
+  </footer>
+
+  <script src="ui-home.js"></script>
+  <script src="data.js"></script>
+  <script src="regex-utils.js"></script>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
