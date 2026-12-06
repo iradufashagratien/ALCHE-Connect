@@ -18,7 +18,7 @@
 
   <header class="site-header">
     <nav class="navbar" aria-label="Main navigation">
-      <a class="brand" href="index.html" aria-label="ALCHEConnect home">ALCHE-Connect</a>
+      <a class="brand" href="index.html" aria-label="ALCHEConnect home">ALCHEConnect</a>
 
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
         <span class="nav-toggle-bar" aria-hidden="true"></span>
@@ -39,6 +39,9 @@
 
       <div class="nav-actions">
         <button type="button" class="btn-interests" id="open-shortlist-btn" aria-haspopup="dialog" aria-controls="shortlist-drawer" aria-expanded="false">
+          <svg class="interest-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/>
+          </svg>
           <span>My Activities</span>
           <span class="interest-badge interest-count-value" id="interest-count">0</span>
         </button>
@@ -50,20 +53,19 @@
     <!-- Hero Banner -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-inner">
-        <h1 id="hero-title">Welcome <span class="accent">Home</span></h1>
+        <h1 id="hero-title">Welcome <span class="accent">Home</span>, Student</h1>
         <p class="hero-sub">Discover Campus Clubs, Workshops, Events &amp; Student Life at ALCHE.</p>
-
         <form class="search" role="search" aria-label="Search ALCHEConnect" autocomplete="off">
-          <label class="visually-hidden" for="search-input">Search activities, events, services, and forms</label>
-          <svg class="search-icon" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
-            <line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <input id="search-input" type="search" placeholder="Search clubs, workshops, events, deadlines..."
-                 role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
-          <ul id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></ul>
-        </form>
-        <p id="search-status" class="visually-hidden" role="status" aria-live="polite"></p>
+  <label class="visually-hidden" for="search-input">Search activities, events, services, and forms</label>
+  <svg class="search-icon" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
+    <line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <input id="search-input" type="search" placeholder="Search clubs, workshops, events, deadlines..."
+         role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+  <ul id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></ul>
+</form>
+<p id="search-status" class="visually-hidden" role="status" aria-live="polite"></p>
 
         <div class="hero-actions">
           <a class="btn btn-gold" href="explore.html">Explore Activities</a>
@@ -76,7 +78,6 @@
     <!-- Section 1: Campus Highlights (3-Card Grid) -->
     <section class="info" id="highlights" aria-label="Campus highlights">
       <div class="section-header">
-        <span class="section-kicker">Campus Noticeboard</span>
         <h2>Upcoming Events, News &amp; Deadlines</h2>
         <p>Key dates, campus announcements, and gatherings for the trimester.</p>
       </div>
@@ -103,9 +104,8 @@
     <section class="featured-section" id="featured-clubs" aria-labelledby="featured-title">
       <div class="section-container">
         <div class="section-header">
-          <span class="section-kicker">Spotlight Clubs</span>
           <h2 id="featured-title">Featured Campus Activities</h2>
-          <p>Tap <strong>+ Add to Interests</strong> on any club to update your <strong>My Activities</strong> counter in the top-right corner.</p>
+          <p>Click + Add to Interests on any club to update your My Activities counter in the top-right corner.</p>
         </div>
 
         <div class="featured-grid" id="featured-grid"></div>
@@ -122,11 +122,11 @@
         <div class="stats-strip" aria-label="Campus portal overview">
           <div class="stat-box">
             <span class="stat-number">24+</span>
-            <span class="stat-label">Fictional Student Clubs</span>
+            <span class="stat-label">Campus Clubs</span>
           </div>
           <div class="stat-box">
             <span class="stat-number">6</span>
-            <span class="stat-label">Connected Portal Pages</span>
+            <span class="stat-label">Connected Pages</span>
           </div>
           <div class="stat-box">
             <span class="stat-number">0</span>
@@ -139,24 +139,23 @@
         </div>
 
         <div class="section-header">
-          <span class="section-kicker">Getting Started</span>
           <h2 id="guide-heading">How ALCHEConnect Works</h2>
           <p>Everything runs locally in your browser with localStorage—no account or server required.</p>
         </div>
 
         <div class="steps-grid">
           <article class="step-card">
-            <span class="step-num">01</span>
+            <span class="step-num">Step 01</span>
             <h3>Discover &amp; Filter</h3>
-            <p>Search by keyword, filter by category, or sort clubs on the Explore page to find communities that fit your schedule.</p>
+            <p>Browse clubs, filter by category, or sort activities on the Explore page to find communities that fit your schedule.</p>
           </article>
           <article class="step-card">
-            <span class="step-num">02</span>
+            <span class="step-num">Step 02</span>
             <h3>Save Your Interests</h3>
-            <p>Click <strong>+ Add to Interests</strong> on any card to increment your top-right counter and save your shortlist locally.</p>
+            <p>Click + Add to Interests on any card to increment your top-right counter and save your shortlist locally.</p>
           </article>
           <article class="step-card">
-            <span class="step-num">03</span>
+            <span class="step-num">Step 03</span>
             <h3>Review &amp; Register</h3>
             <p>Inspect full meeting details, review My Activities, and submit the Register Interest form right in your browser.</p>
           </article>
@@ -168,22 +167,21 @@
     <section class="community-section" id="faq" aria-labelledby="voices-heading">
       <div class="section-container">
         <div class="section-header">
-          <span class="section-kicker">Student Perspectives</span>
           <h2 id="voices-heading">What Incoming Students Say</h2>
         </div>
 
         <div class="testimonials-grid">
           <blockquote class="quote-card">
             <p>“I shortlisted three clubs in two minutes and used the meeting times to plan my evenings around lectures.”</p>
-            <footer>— Amara Dlamini, <span>Year 1 Software Engineering (Fictional)</span></footer>
+            <footer>— Amara Dlamini, <span>Year 1 Software Engineering</span></footer>
           </blockquote>
           <blockquote class="quote-card">
             <p>“Having important deadlines right next to club signups meant I didn’t miss module registration or housing selection.”</p>
-            <footer>— Lucas Moreau, <span>Year 2 Information Systems (Fictional)</span></footer>
+            <footer>— Lucas Moreau, <span>Year 2 Information Systems</span></footer>
           </blockquote>
           <blockquote class="quote-card">
             <p>“The layout adapts smoothly on my phone between classes and keeps my saved activities ready whenever I come back.”</p>
-            <footer>— Zara Hassan, <span>Year 1 Digital Media (Fictional)</span></footer>
+            <footer>— Zara Hassan, <span>Year 1 Digital Media</span></footer>
           </blockquote>
         </div>
 
@@ -221,7 +219,7 @@
     <p class="credits">Campus photo: team's own photograph. Fonts: Google Fonts (Playfair Display, Roboto Condensed, Roboto).</p>
   </footer>
 
-  <!-- Self-contained Member 1 Home Page Script (works immediately with zero missing files) -->
+  <!-- Member 1 UI & Shortlist Counter Script -->
   <script>
     (function () {
       const STORAGE_KEY = "alcheconnect_shortlist_v1";
@@ -253,7 +251,7 @@
           title: "Robotics & AI Lab",
           category: "Tech & Innovation",
           badgeClass: "badge-tech",
-          description: "Build   autonomous  line-followers,   explore  C++ / sensor  basics,  and  prototype  campus  bots.",
+          description: "Build autonomous line-followers, explore sensor kits, and prototype campus bots together.",
           schedule: "Thu, 4:30 PM – 6:30 PM",
           venue: "Lab Block 204"
         },
@@ -262,7 +260,7 @@
           title: "Campus Debate & Oratory",
           category: "Culture & Arts",
           badgeClass: "badge-culture",
-          description: "Practice   structured  arguments,   creative  storytelling,   and  public  speaking  in  a  friendly  space.",
+          description: "Practice structured arguments, creative storytelling, and public speaking in a friendly space.",
           schedule: "Tue, 5:00 PM – 6:45 PM",
           venue: "Auditorium B"
         },
@@ -271,7 +269,7 @@
           title: "Sunset Trail & Wellness Crew",
           category: "Wellness & Outdoors",
           badgeClass: "badge-wellness",
-          description: "Join   relaxed  campus  walks,   weekend  trails,   and  stress-reset  stretching  after  classes.",
+          description: "Join relaxed campus walks, weekend trails, and stress-reset stretching after classes.",
           schedule: "Sat, 4:15 PM – 5:45 PM",
           venue: "North Track Gate"
         },
@@ -280,7 +278,7 @@
           title: "UX & Product Design Guild",
           category: "Tech & Innovation",
           badgeClass: "badge-tech",
-          description: "Sketch   wireframes,  test  accessible  interfaces,  and  collaborate  on  student  app  concepts.",
+          description: "Sketch wireframes, test accessible interfaces, and collaborate on student app concepts.",
           schedule: "Wed, 3:30 PM – 5:00 PM",
           venue: "Design Studio 102"
         },
@@ -289,7 +287,7 @@
           title: "Acoustic & Open Mic Collective",
           category: "Culture & Arts",
           badgeClass: "badge-culture",
-          description: "Perform   live  music,  spoken-word  poetry,  and  acoustic  sessions  at  monthly  campus  nights.",
+          description: "Perform live music, spoken-word poetry, and acoustic sessions at monthly campus nights.",
           schedule: "Fri, 5:30 PM – 7:30 PM",
           venue: "Arts Pavilion"
         },
@@ -298,7 +296,7 @@
           title: "Green Campus & Coastal Action",
           category: "Wellness & Outdoors",
           badgeClass: "badge-wellness",
-          description: "Organize   tree-planting  mornings,  recycling  drives,  and  weekend  coastal  cleanups.",
+          description: "Organize tree-planting mornings, recycling drives, and weekend coastal cleanups.",
           schedule: "Sat, 8:30 AM – 11:00 AM",
           venue: "Main Courtyard Gate"
         }
@@ -307,49 +305,17 @@
       const faqItems = [
         {
           question: "How does the My Activities counter work without a backend?",
-          answer: "Your selected clubs are saved in your browser's localStorage. Clicking + Add to Interests updates the badge in the top-right corner immediately and keeps your shortlist across reloads."
-        },
-        {
-          question: "Can I type symbols like C++ or (AI) in search?",
-          answer: "Yes. Special regex characters are escaped safely before searching so queries with +, ?, (, or ) never break the page."
+          answer: "Your selected clubs are saved in your browser's localStorage. Clicking + Add to Interests updates the badge in the top-right corner right away and keeps your shortlist across reloads."
         },
         {
           question: "Is any real student data collected on this site?",
           answer: "No. All clubs, schedules, quotes, and deadlines are fictional sample data for our browser-based student portal project."
+        },
+        {
+          question: "Can I add or remove activities anytime?",
+          answer: "Yes. Toggle + Add to Interests on any card, or open My Activities in the top-right corner to remove individual clubs or clear your list."
         }
       ];
-
-      const searchIndex = [
-        { title: "Student Union Mixer", type: "Event", description: "Meet  other   students and  clubs at the  welcome mixer.", url: "#highlights" },
-        { title: "Career Fair Prep", type: "Event", description: "CV  reviews  and interview   practice before the  career fair.", url: "#highlights" },
-        { title: "Robotics & AI Lab", type: "Activity", description: "Build  C++  and  (AI)  prototypes  with  fellow  students.", url: "#featured-clubs" },
-        { title: "Campus Debate & Oratory", type: "Activity", description: "Sharpen   speaking  and  critical  thinking  skills.", url: "#featured-clubs" },
-        { title: "Sunset Trail & Wellness Crew", type: "Activity", description: "Relaxed   trails  and  wellness  meetups  after  lectures.", url: "#featured-clubs" },
-        { title: "UX & Product Design Guild", type: "Activity", description: "Sketch  wireframes  and  accessible  interfaces.", url: "#featured-clubs" },
-        { title: "Course Registration", type: "Form", description: "Choose your  modules for  the new trimester.", url: "register.html" },
-        { title: "My Activities Shortlist", type: "Page", description: "View   and  manage  your  saved  campus  clubs.", url: "my-activities.html" }
-      ];
-
-      function cleanSpaces(text) {
-        return String(text).replace(/\s+/g, " ").trim();
-      }
-
-      function escapeRegex(text) {
-        return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      }
-
-      function renderHighlightedText(parent, text, regex) {
-        parent.textContent = "";
-        String(text).split(regex).forEach(function (part, idx) {
-          if (idx % 2 === 1) {
-            const mark = document.createElement("mark");
-            mark.textContent = part;
-            parent.appendChild(mark);
-          } else {
-            parent.appendChild(document.createTextNode(part));
-          }
-        });
-      }
 
       function getShortlist() {
         try {
@@ -404,11 +370,11 @@
         const list = document.getElementById(listId);
         if (!list) return;
         const li = document.createElement("li");
-        li.textContent = cleanSpaces(title);
+        li.textContent = title;
         if (subText) {
           const span = document.createElement("span");
           span.className = "small-text";
-          span.textContent = cleanSpaces(subText);
+          span.textContent = subText;
           li.appendChild(span);
         }
         list.appendChild(li);
@@ -447,7 +413,7 @@
 
           const desc = document.createElement("p");
           desc.className = "activity-desc";
-          desc.textContent = cleanSpaces(club.description);
+          desc.textContent = club.description;
 
           const sched = document.createElement("div");
           sched.className = "activity-schedule";
@@ -636,78 +602,9 @@
         navToggle.setAttribute("aria-expanded", String(navMenu.classList.contains("open")));
       });
 
-      /* Live Regex Search */
-      const searchInput = document.getElementById("search-input");
-      const resultsList = document.getElementById("search-results");
-      const searchStatus = document.getElementById("search-status");
-
-      searchInput.addEventListener("input", function () {
-        const query = cleanSpaces(searchInput.value);
-        if (!query) {
-          resultsList.hidden = true;
-          resultsList.textContent = "";
-          searchInput.setAttribute("aria-expanded", "false");
-          searchStatus.textContent = "";
-          return;
-        }
-
-        const terms = query.split(" ").map(escapeRegex);
-        const pattern = "(" + terms.join("|") + ")";
-        const highlightRe = new RegExp(pattern, "gi");
-        const matchRe = new RegExp(pattern, "i");
-
-        const matches = searchIndex.filter(function (entry) {
-          return matchRe.test(entry.title + " " + cleanSpaces(entry.description));
-        });
-
-        resultsList.textContent = "";
-        if (matches.length === 0) {
-          const li = document.createElement("li");
-          li.className = "no-result";
-          li.textContent = "No matching campus items found.";
-          resultsList.appendChild(li);
-        } else {
-          matches.forEach(function (entry) {
-            const li = document.createElement("li");
-            const link = document.createElement("a");
-            link.href = entry.url;
-
-            const titleEl = document.createElement("span");
-            titleEl.className = "result-title";
-            renderHighlightedText(titleEl, entry.title, highlightRe);
-
-            const infoEl = document.createElement("span");
-            infoEl.className = "result-info";
-            renderHighlightedText(infoEl, entry.type + ": " + cleanSpaces(entry.description), highlightRe);
-
-            link.appendChild(titleEl);
-            link.appendChild(infoEl);
-            li.appendChild(link);
-            resultsList.appendChild(li);
-          });
-        }
-
-        resultsList.hidden = false;
-        searchInput.setAttribute("aria-expanded", "true");
-        searchStatus.textContent = matches.length + " results found.";
-      });
-
-      document.querySelector(".search").addEventListener("submit", function (e) {
-        e.preventDefault();
-      });
-
-      document.addEventListener("click", function (e) {
-        if (!e.target.closest(".search")) {
-          resultsList.hidden = true;
-          searchInput.setAttribute("aria-expanded", "false");
-        }
-      });
-
       document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") {
-          resultsList.hidden = true;
-          searchInput.setAttribute("aria-expanded", "false");
-          if (!shortlistDrawer.hidden) closeDrawer();
+        if (e.key === "Escape" && !shortlistDrawer.hidden) {
+          closeDrawer();
         }
       });
 

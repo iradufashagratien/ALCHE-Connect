@@ -72,7 +72,7 @@ a { color: inherit; }
 
 /* ---------- Header and navigation (Original glass theme) ---------- */
 .site-header {
-  position: fixed;
+  position: absolute;
   top: 24px; left: 28px; right: 28px;
   z-index: 40;
 }
