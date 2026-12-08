@@ -231,7 +231,7 @@ a { color: inherit; }
   padding: 150px 24px 90px;
   background:
     radial-gradient(ellipse at center, rgba(16, 24, 43, 0.22) 0%, rgba(16, 24, 43, 0.62) 100%),
-    url("/images/campus.jpg") center / cover no-repeat;
+    url("../images/campus.jpg") center / cover no-repeat;
   background-color: #2f4566;
   overflow: hidden;
 }
@@ -454,7 +454,7 @@ mark {
 
 /* ---------- Featured Activities Grid & Rectangular Highlight Tags ---------- */
 .featured-section {
-  background: var(--white);
+  background: #d7e7f1;
   padding: 76px 24px;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);

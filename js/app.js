@@ -5,7 +5,6 @@
    Browse, Details and Shortlist functionality
 ========================================= */
 
-
 /* =========================================
    1. Reusable DOM helper functions
 ========================================= */

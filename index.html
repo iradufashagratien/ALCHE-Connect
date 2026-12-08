@@ -53,9 +53,9 @@
               <!-- Hero Banner -->
     <section class="hero" aria-labelledby="hero-title">
                 <div class="hero-inner">
-                  <h1 id="hero-title">Welcome <span class="accent">Home</span>, Student</h1>
+                  <h1 id="hero-title">Welcome <span class="accent">Home</span></h1>
                   <p class="hero-sub">Discover Campus Clubs, Workshops, Events &amp; Student Life at ALCHE.</p>
-                  <form class="search" role="search" aria-label="Search ALCHEConnect" autocomplete="off">
+              <form class="search" role="search" aria-label="Search ALCHEConnect" autocomplete="off">
             <label class="visually-hidden" for="search-input">Search activities, events, services, and forms</label>
             <svg class="search-icon" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -173,15 +173,15 @@
         <div class="testimonials-grid">
           <blockquote class="quote-card">
             <p>“I shortlisted three clubs in two minutes and used the meeting times to plan my evenings around lectures.”</p>
-            <footer>— Amara Dlamini, <span>Year 1 Software Engineering</span></footer>
+            <footer> Amara Dlamini, <span>Year 1 Software Engineering</span></footer>
           </blockquote>
           <blockquote class="quote-card">
             <p>“Having important deadlines right next to club signups meant I didn’t miss module registration or housing selection.”</p>
-            <footer>— Lucas Moreau, <span>Year 2 Information Systems</span></footer>
+            <footer> Lucas Moreau, <span>Year 2 Information Systems</span></footer>
           </blockquote>
           <blockquote class="quote-card">
             <p>“The layout adapts smoothly on my phone between classes and keeps my saved activities ready whenever I come back.”</p>
-            <footer>— Zara Hassan, <span>Year 1 Digital Media</span></footer>
+            <footer> Zara Hassan, <span>Year 1 Digital Media</span></footer>
           </blockquote>
         </div>
 
@@ -220,107 +220,28 @@
   </footer>
   <script src="js/data.js"></script>
   <script src="js/regex-utils.js"></script>
-
-
-  <!-- Member 1 UI & Shortlist Counter Script -->
-  <script>
+<script>
     (function () {
       const STORAGE_KEY = "alcheconnect_shortlist_v1";
+      const activitiesData =
+        typeof ACTIVITIES !== "undefined" && Array.isArray(ACTIVITIES) ? ACTIVITIES : [];
 
-      const upcomingEvents = [
-        { title: "Student Union Mixer", when: "Mon 12 Oct, 10:00 am", place: "Main Courtyard" },
-        { title: "Career Fair Prep", when: "Wed 14 Oct, 5:00 pm", place: "Library Hall" },
-        { title: "Cultural Fest Meeting", when: "Fri 16 Oct, 3:00 pm", place: "Student Centre" },
-        { title: "Code & Coffee Morning", when: "Tue 20 Oct, 9:30 am", place: "Tech Hub Lounge" }
-      ];
+      function cleanText(val) {
+        return typeof normaliseWhitespace === "function"
+          ? normaliseWhitespace(val)
+          : String(val ?? "").replace(/\s+/g, " ").trim();
+      }
 
-      const campusNews = [
-        { title: "New Undergraduate Research Grant Announced" },
-        { title: "Central Library Hours Extended to 11 PM" },
-        { title: "Trimester Club & Society Signups Open" },
-        { title: "Peer Study Rooms Ready for Booking" }
-      ];
-
-      const deadlines = [
-        { title: "Course Registration", date: "Oct 12" },
-        { title: "Scholarship Applications", date: "Oct 15" },
-        { title: "Housing Selection", date: "Oct 20" },
-        { title: "Club Showcase Proposal", date: "Oct 24" }
-      ];
-
-      const featuredActivities = [
-        {
-          id: "robotics-ai-lab",
-          title: "Robotics & AI Lab",
-          category: "Tech & Innovation",
-          badgeClass: "badge-tech",
-          description: "Build autonomous line-followers, explore sensor kits, and prototype campus bots together.",
-          schedule: "Thu, 4:30 PM – 6:30 PM",
-          venue: "Lab Block 204"
-        },
-        {
-          id: "campus-debate-club",
-          title: "Campus Debate & Oratory",
-          category: "Culture & Arts",
-          badgeClass: "badge-culture",
-          description: "Practice structured arguments, creative storytelling, and public speaking in a friendly space.",
-          schedule: "Tue, 5:00 PM – 6:45 PM",
-          venue: "Auditorium B"
-        },
-        {
-          id: "sunset-trail-run",
-          title: "Sunset Trail & Wellness Crew",
-          category: "Wellness & Outdoors",
-          badgeClass: "badge-wellness",
-          description: "Join relaxed campus walks, weekend trails, and stress-reset stretching after classes.",
-          schedule: "Sat, 4:15 PM – 5:45 PM",
-          venue: "North Track Gate"
-        },
-        {
-          id: "product-design-guild",
-          title: "UX & Product Design Guild",
-          category: "Tech & Innovation",
-          badgeClass: "badge-tech",
-          description: "Sketch wireframes, test accessible interfaces, and collaborate on student app concepts.",
-          schedule: "Wed, 3:30 PM – 5:00 PM",
-          venue: "Design Studio 102"
-        },
-        {
-          id: "acoustic-open-mic",
-          title: "Acoustic & Open Mic Collective",
-          category: "Culture & Arts",
-          badgeClass: "badge-culture",
-          description: "Perform live music, spoken-word poetry, and acoustic sessions at monthly campus nights.",
-          schedule: "Fri, 5:30 PM – 7:30 PM",
-          venue: "Arts Pavilion"
-        },
-        {
-          id: "eco-campus-action",
-          title: "Green Campus & Coastal Action",
-          category: "Wellness & Outdoors",
-          badgeClass: "badge-wellness",
-          description: "Organize tree-planting mornings, recycling drives, and weekend coastal cleanups.",
-          schedule: "Sat, 8:30 AM – 11:00 AM",
-          venue: "Main Courtyard Gate"
+      function highlightInto(el, text, query) {
+        const cleaned = cleanText(text);
+        if (typeof appendHighlightedText === "function") {
+          appendHighlightedText(el, cleaned, query);
+        } else {
+          el.textContent = cleaned;
         }
-      ];
+      }
 
-      const faqItems = [
-        {
-          question: "How does the My Activities counter work without a backend?",
-          answer: "Your selected clubs are saved in your browser's localStorage. Clicking + Add to Interests updates the badge in the top-right corner right away and keeps your shortlist across reloads."
-        },
-        {
-          question: "Is any real student data collected on this site?",
-          answer: "No. All clubs, schedules, quotes, and deadlines are fictional sample data for our browser-based student portal project."
-        },
-        {
-          question: "Can I add or remove activities anytime?",
-          answer: "Yes. Toggle + Add to Interests on any card, or open My Activities in the top-right corner to remove individual clubs or clear your list."
-        }
-      ];
-
-      function getShortlist() {
+      function getShortlistIds() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           const parsed = raw ? JSON.parse(raw) : [];
@@ -330,288 +251,453 @@
         }
       }
 
-      function saveShortlist(items) {
+      function setShortlistIds(ids) {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-        } catch (e) {}
-      }
-
-      function isInShortlist(id) {
-        return getShortlist().some(function (item) { return item.id === id; });
-      }
-
-      function toggleShortlistItem(activity) {
-        const list = getShortlist();
-        const idx = list.findIndex(function (item) { return item.id === activity.id; });
-        if (idx >= 0) {
-          list.splice(idx, 1);
-          saveShortlist(list);
-          return { saved: false, count: list.length };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+        } catch (e) {
+          // Ignore storage quota or private mode errors
         }
-        list.push({
-          id: activity.id,
-          title: activity.title,
-          category: activity.category,
-          schedule: activity.schedule,
-          venue: activity.venue
-        });
-        saveShortlist(list);
-        return { saved: true, count: list.length };
       }
 
-      let toastTimer = null;
-      function notifyUser(msg) {
+      function showToast(message) {
         const toast = document.getElementById("toast");
         if (!toast) return;
-        toast.textContent = msg;
+        toast.textContent = message;
         toast.hidden = false;
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { toast.hidden = true; }, 2300);
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(function () {
+          toast.hidden = true;
+        }, 2400);
       }
 
-      function addHighlightItem(listId, title, subText) {
-        const list = document.getElementById(listId);
-        if (!list) return;
-        const li = document.createElement("li");
-        li.textContent = title;
-        if (subText) {
-          const span = document.createElement("span");
-          span.className = "small-text";
-          span.textContent = subText;
-          li.appendChild(span);
+      function getCategoryBadgeClass(category) {
+        const lower = cleanText(category).toLowerCase();
+        if (lower.includes("tech") || lower.includes("innovation") || lower.includes("ai")) {
+          return "badge-cat badge-tech";
         }
-        list.appendChild(li);
+        if (lower.includes("culture") || lower.includes("arts") || lower.includes("music")) {
+          return "badge-cat badge-culture";
+        }
+        if (lower.includes("wellness") || lower.includes("outdoor") || lower.includes("garden")) {
+          return "badge-cat badge-wellness";
+        }
+        return "badge-cat";
       }
 
-      upcomingEvents.forEach(function (ev) { addHighlightItem("events-list", ev.title, ev.when + " at " + ev.place); });
-      campusNews.forEach(function (n) { addHighlightItem("news-list", n.title); });
-      deadlines.forEach(function (d) { addHighlightItem("deadlines-list", d.title + " (" + d.date + ")"); });
+      // ---- 1. Search bar with live suggestions and safe highlighting ----
+      const input = document.getElementById("search-input");
+      const resultsList = document.getElementById("search-results");
+      const statusEl = document.getElementById("search-status");
+      const form = input ? input.closest("form") : null;
 
-      function renderFeaturedClubs() {
-        const grid = document.getElementById("featured-grid");
-        if (!grid) return;
-        grid.textContent = "";
+      function closeResults() {
+        if (!input || !resultsList) return;
+        resultsList.hidden = true;
+        input.setAttribute("aria-expanded", "false");
+        if (statusEl) statusEl.textContent = "";
+      }
 
-        featuredActivities.forEach(function (club) {
-          const saved = isInShortlist(club.id);
+      function updateSearch() {
+        if (!input || !resultsList) return;
+        const trimmed = cleanText(input.value);
+        resultsList.textContent = "";
+
+        if (!trimmed) {
+          closeResults();
+          return;
+        }
+
+        const matches =
+          typeof matchesActivityQuery === "function"
+            ? activitiesData.filter(function (activity) {
+                return matchesActivityQuery(activity, trimmed);
+              })
+            : activitiesData.filter(function (activity) {
+                const hay = (
+                  (activity.title || "") +
+                  " " +
+                  (activity.description || "") +
+                  " " +
+                  (activity.category || "")
+                ).toLowerCase();
+                return hay.includes(trimmed.toLowerCase());
+              });
+
+        if (matches.length === 0) {
+          const emptyItem = document.createElement("li");
+          emptyItem.className = "no-result";
+          emptyItem.textContent = 'No activities found matching "' + trimmed + '".';
+          resultsList.appendChild(emptyItem);
+          resultsList.hidden = false;
+          input.setAttribute("aria-expanded", "true");
+          if (statusEl) statusEl.textContent = "No matching activities found.";
+          return;
+        }
+
+        matches.slice(0, 6).forEach(function (activity) {
+          const li = document.createElement("li");
+          li.setAttribute("role", "option");
+
+          const link = document.createElement("a");
+          link.href = "details.html?id=" + encodeURIComponent(activity.id);
+
+          const titleEl = document.createElement("span");
+          titleEl.className = "result-title";
+          highlightInto(titleEl, activity.title, trimmed);
+
+          const infoEl = document.createElement("span");
+          infoEl.className = "result-info";
+          const schedule = cleanText(activity.schedule || activity.time || "");
+          const venue = cleanText(activity.venue || activity.location || "");
+          const metaLine = [cleanText(activity.category), schedule, venue]
+            .filter(Boolean)
+            .join(" · ");
+          infoEl.textContent = metaLine + " — ";
+          highlightInto(infoEl, activity.description, trimmed);
+
+          link.appendChild(titleEl);
+          link.appendChild(infoEl);
+          li.appendChild(link);
+          resultsList.appendChild(li);
+        });
+
+        resultsList.hidden = false;
+        input.setAttribute("aria-expanded", "true");
+        if (statusEl) {
+          statusEl.textContent =
+            matches.length + (matches.length === 1 ? " result" : " results") + " available.";
+        }
+      }
+
+      if (input && resultsList) {
+        input.addEventListener("input", updateSearch);
+        input.addEventListener("focus", function () {
+          if (cleanText(input.value)) updateSearch();
+        });
+        if (form) {
+          form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            updateSearch();
+          });
+        }
+        document.addEventListener("click", function (event) {
+          if (!form || !form.contains(event.target)) {
+            closeResults();
+          }
+        });
+        input.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") closeResults();
+        });
+      }
+
+      // ---- 2. Featured Activities grid from ACTIVITIES ----
+      const featuredGrid = document.getElementById("featured-grid");
+
+      function syncShortlistUI() {
+        const ids = getShortlistIds();
+        document.querySelectorAll(".interest-count-value").forEach(function (el) {
+          el.textContent = String(ids.length);
+        });
+
+        const drawerCountLabel = document.getElementById("drawer-count-label");
+        if (drawerCountLabel) {
+          drawerCountLabel.textContent = ids.length + (ids.length === 1 ? " item" : " items");
+        }
+
+        document.querySelectorAll(".btn-save").forEach(function (btn) {
+          const actId = btn.getAttribute("data-activity-id");
+          const saved = ids.includes(actId);
+          btn.classList.toggle("is-saved", saved);
+          btn.setAttribute("aria-pressed", String(saved));
+          btn.textContent = saved ? "Saved in Interests" : "+ Add to Interests";
+        });
+
+        const drawerItems = document.getElementById("drawer-items");
+        if (drawerItems) {
+          drawerItems.textContent = "";
+          if (ids.length === 0) {
+            const empty = document.createElement("p");
+            empty.className = "drawer-empty";
+            empty.textContent = "No activities shortlisted yet. Click + Add to Interests on any card.";
+            drawerItems.appendChild(empty);
+          } else {
+            ids.forEach(function (id) {
+              const item = activitiesData.find(function (a) {
+                return String(a.id) === String(id);
+              });
+              if (!item) return;
+
+              const row = document.createElement("div");
+              row.className = "drawer-item";
+
+              const info = document.createElement("div");
+              const t = document.createElement("div");
+              t.className = "drawer-item-title";
+              t.textContent = cleanText(item.title);
+
+              const m = document.createElement("div");
+              m.className = "drawer-item-meta";
+              m.textContent = cleanText(item.category) + " · " + cleanText(item.schedule || "");
+
+              info.appendChild(t);
+              info.appendChild(m);
+
+              const removeBtn = document.createElement("button");
+              removeBtn.type = "button";
+              removeBtn.className = "drawer-remove";
+              removeBtn.textContent = "Remove";
+              removeBtn.addEventListener("click", function () {
+                const next = getShortlistIds().filter(function (x) {
+                  return String(x) !== String(id);
+                });
+                setShortlistIds(next);
+                syncShortlistUI();
+                showToast("Removed from shortlist.");
+              });
+
+              row.appendChild(info);
+              row.appendChild(removeBtn);
+              drawerItems.appendChild(row);
+            });
+          }
+        }
+      }
+
+      function toggleShortlist(activityId, title) {
+        const current = getShortlistIds();
+        const exists = current.includes(activityId);
+        const next = exists
+          ? current.filter(function (id) {
+              return id !== activityId;
+            })
+          : current.concat(activityId);
+
+        setShortlistIds(next);
+        syncShortlistUI();
+
+        const badge = document.getElementById("interest-count");
+        if (badge) {
+          badge.classList.add("bump");
+          setTimeout(function () {
+            badge.classList.remove("bump");
+          }, 220);
+        }
+
+        showToast(
+          exists
+            ? 'Removed "' + title + '" from My Activities.'
+            : 'Added "' + title + '" to My Activities.'
+        );
+      }
+
+      if (featuredGrid) {
+        featuredGrid.textContent = "";
+        const featuredList = activitiesData.slice(0, 3);
+
+        featuredList.forEach(function (activity) {
           const card = document.createElement("article");
           card.className = "activity-card";
 
           const top = document.createElement("div");
           top.className = "activity-top";
 
-          const badge = document.createElement("span");
-          badge.className = "badge-cat " + club.badgeClass;
-          badge.textContent = club.category;
+          const cat = document.createElement("span");
+          cat.className = getCategoryBadgeClass(activity.category);
+          cat.textContent = cleanText(activity.category);
 
           const venue = document.createElement("span");
           venue.className = "activity-venue";
-          venue.textContent = club.venue;
+          venue.textContent = cleanText(activity.venue || activity.location || "");
 
-          top.appendChild(badge);
-          top.appendChild(venue);
+          top.appendChild(cat);
+          if (venue.textContent) top.appendChild(venue);
 
-          const h3 = document.createElement("h3");
-          h3.textContent = club.title;
+          const heading = document.createElement("h3");
+          heading.textContent = cleanText(activity.title);
 
           const desc = document.createElement("p");
           desc.className = "activity-desc";
-          desc.textContent = club.description;
+          desc.textContent = cleanText(activity.description);
 
-          const sched = document.createElement("div");
-          sched.className = "activity-schedule";
-          sched.textContent = "Meets: " + club.schedule;
+          const schedule = document.createElement("div");
+          schedule.className = "activity-schedule";
+          schedule.textContent = cleanText(activity.schedule || "");
 
           const actions = document.createElement("div");
           actions.className = "activity-actions";
 
           const saveBtn = document.createElement("button");
           saveBtn.type = "button";
-          saveBtn.className = "btn-save" + (saved ? " is-saved" : "");
-          saveBtn.setAttribute("aria-pressed", String(saved));
-          saveBtn.textContent = saved ? "In My Activities ✓" : "+ Add to Interests";
+          saveBtn.className = "btn-save";
+          saveBtn.setAttribute("data-activity-id", activity.id);
+          saveBtn.setAttribute("aria-pressed", "false");
+          saveBtn.textContent = "+ Add to Interests";
           saveBtn.addEventListener("click", function () {
-            const res = toggleShortlistItem(club);
-            syncShortlistUI(true);
-            notifyUser(
-              res.saved
-                ? "Added \"" + club.title + "\" (" + res.count + " saved)"
-                : "Removed \"" + club.title + "\" (" + res.count + " saved)"
-            );
+            toggleShortlist(activity.id, cleanText(activity.title));
           });
 
           const detailsLink = document.createElement("a");
           detailsLink.className = "btn-link-sm";
-          detailsLink.href = "details.html?id=" + encodeURIComponent(club.id);
+          detailsLink.href = "details.html?id=" + encodeURIComponent(activity.id);
           detailsLink.textContent = "Details";
 
           actions.appendChild(saveBtn);
           actions.appendChild(detailsLink);
 
           card.appendChild(top);
-          card.appendChild(h3);
+          card.appendChild(heading);
           card.appendChild(desc);
-          card.appendChild(sched);
+          if (schedule.textContent) card.appendChild(schedule);
           card.appendChild(actions);
 
-          grid.appendChild(card);
+          featuredGrid.appendChild(card);
         });
       }
 
-      function syncShortlistUI(animate) {
-        const list = getShortlist();
-        const count = list.length;
-
-        document.querySelectorAll(".interest-count-value").forEach(function (el) {
-          el.textContent = String(count);
-        });
-
-        const mainBadge = document.getElementById("interest-count");
-        if (mainBadge && animate) {
-          mainBadge.classList.remove("bump");
-          void mainBadge.offsetWidth;
-          mainBadge.classList.add("bump");
-          setTimeout(function () { mainBadge.classList.remove("bump"); }, 220);
-        }
-
-        const drawerCount = document.getElementById("drawer-count-label");
-        if (drawerCount) {
-          drawerCount.textContent = count === 1 ? "1 item" : count + " items";
-        }
-
-        const drawerBody = document.getElementById("drawer-items");
-        if (drawerBody) {
-          drawerBody.textContent = "";
-          if (count === 0) {
-            const empty = document.createElement("p");
-            empty.className = "drawer-empty";
-            empty.textContent = "Your shortlist is empty. Click \"+ Add to Interests\" on a club card to add one.";
-            drawerBody.appendChild(empty);
-          } else {
-            list.forEach(function (item) {
-              const row = document.createElement("div");
-              row.className = "drawer-item";
-
-              const info = document.createElement("div");
-              const title = document.createElement("div");
-              title.className = "drawer-item-title";
-              title.textContent = item.title;
-
-              const meta = document.createElement("div");
-              meta.className = "drawer-item-meta";
-              meta.textContent = item.category + " • " + item.schedule;
-
-              info.appendChild(title);
-              info.appendChild(meta);
-
-              const removeBtn = document.createElement("button");
-              removeBtn.type = "button";
-              removeBtn.className = "drawer-remove";
-              removeBtn.textContent = "Remove";
-              removeBtn.setAttribute("aria-label", "Remove " + item.title);
-              removeBtn.addEventListener("click", function () {
-                toggleShortlistItem(item);
-                syncShortlistUI(true);
-              });
-
-              row.appendChild(info);
-              row.appendChild(removeBtn);
-              drawerBody.appendChild(row);
-            });
-          }
-        }
-
-        renderFeaturedClubs();
-      }
-
-      /* FAQ Accordion */
+      // ---- 3. Highlights lists & FAQ ----
+      const eventsList = document.getElementById("events-list");
+      const newsList = document.getElementById("news-list");
+      const deadlinesList = document.getElementById("deadlines-list");
       const faqList = document.getElementById("faq-list");
+
+      function fillList(ul, items) {
+        if (!ul) return;
+        ul.textContent = "";
+        items.forEach(function (entry) {
+          const li = document.createElement("li");
+          li.textContent = entry.main;
+          if (entry.sub) {
+            const small = document.createElement("span");
+            small.className = "small-text";
+            small.textContent = entry.sub;
+            li.appendChild(small);
+          }
+          ul.appendChild(li);
+        });
+      }
+
+      fillList(eventsList, [
+        { main: "Welcome Club Fair", sub: "Thursday, 2:00 PM · Main Courtyard" },
+        { main: "Open Mic & Spoken Word Night", sub: "Friday, 6:00 PM · Student Lounge" },
+        { main: "Saturday Campus Trail Walk", sub: "Saturday, 8:00 AM · North Gate" }
+      ]);
+
+      fillList(newsList, [
+        { main: "New student clubs open for trimester signups", sub: "Browse categories on the Explore page" },
+        { main: "Peer study & coding circles announced", sub: "Weekly sessions across campus rooms" },
+        { main: "Shortlist saves directly in your browser", sub: "No login or account needed" }
+      ]);
+
+      fillList(deadlinesList, [
+        { main: "Club & Workshop Interest Signups", sub: "Closes Friday, 5:00 PM" },
+        { main: "First Event Registration Window", sub: "Closes next Tuesday" },
+        { main: "Shortlist Review Before Orientation", sub: "Complete before week two begins" }
+      ]);
+
       if (faqList) {
-        faqItems.forEach(function (qa, idx) {
-          const item = document.createElement("div");
-          item.className = "faq-item";
+        const faqs = [
+          {
+            q: "How do I save activities to My Activities?",
+            a: 'Click "+ Add to Interests" on any featured or explore activity card. Your counter and shortlist drawer update automatically.'
+          },
+          {
+            q: "Is my data stored on a server?",
+            a: "No. Everything runs locally in your browser using localStorage, and all sample activities are fictional for the student portal project."
+          },
+          {
+            q: "How can I search for specific clubs or topics?",
+            a: "Type keywords into the hero search bar to see matching titles and descriptions with highlighted terms."
+          }
+        ];
+
+        faqList.textContent = "";
+        faqs.forEach(function (item, idx) {
+          const wrapper = document.createElement("div");
+          wrapper.className = "faq-item";
 
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "faq-question";
-          const panelId = "faq-panel-" + idx;
           btn.setAttribute("aria-expanded", "false");
-          btn.setAttribute("aria-controls", panelId);
+          const answerId = "faq-ans-" + idx;
+          btn.setAttribute("aria-controls", answerId);
+          btn.innerHTML = '<span>' + item.q + '</span><span aria-hidden="true">+</span>';
 
-          const qSpan = document.createElement("span");
-          qSpan.textContent = qa.question;
-
-          const sign = document.createElement("span");
-          sign.setAttribute("aria-hidden", "true");
-          sign.textContent = "+";
-
-          btn.appendChild(qSpan);
-          btn.appendChild(sign);
-
-          const panel = document.createElement("div");
-          panel.className = "faq-answer";
-          panel.id = panelId;
-          panel.hidden = true;
-          panel.textContent = qa.answer;
+          const ans = document.createElement("div");
+          ans.className = "faq-answer";
+          ans.id = answerId;
+          ans.hidden = true;
+          ans.textContent = item.a;
 
           btn.addEventListener("click", function () {
-            const open = btn.getAttribute("aria-expanded") === "true";
-            btn.setAttribute("aria-expanded", String(!open));
-            panel.hidden = open;
-            sign.textContent = open ? "+" : "−";
+            const expanded = btn.getAttribute("aria-expanded") === "true";
+            btn.setAttribute("aria-expanded", String(!expanded));
+            ans.hidden = expanded;
+            const plus = btn.querySelector("span[aria-hidden='true']");
+            if (plus) plus.textContent = expanded ? "+" : "−";
           });
 
-          item.appendChild(btn);
-          item.appendChild(panel);
-          faqList.appendChild(item);
+          wrapper.appendChild(btn);
+          wrapper.appendChild(ans);
+          faqList.appendChild(wrapper);
         });
       }
 
-      /* Drawer Controls */
-      const openShortlistBtn = document.getElementById("open-shortlist-btn");
-      const closeShortlistBtn = document.getElementById("close-shortlist-btn");
-      const clearShortlistBtn = document.getElementById("clear-shortlist-btn");
-      const shortlistDrawer = document.getElementById("shortlist-drawer");
-      const drawerBackdrop = document.getElementById("drawer-backdrop");
-
-      function openDrawer() {
-        shortlistDrawer.hidden = false;
-        drawerBackdrop.hidden = false;
-        openShortlistBtn.setAttribute("aria-expanded", "true");
-        closeShortlistBtn.focus();
-      }
-
-      function closeDrawer() {
-        shortlistDrawer.hidden = true;
-        drawerBackdrop.hidden = true;
-        openShortlistBtn.setAttribute("aria-expanded", "false");
-        openShortlistBtn.focus();
-      }
-
-      openShortlistBtn.addEventListener("click", openDrawer);
-      closeShortlistBtn.addEventListener("click", closeDrawer);
-      drawerBackdrop.addEventListener("click", closeDrawer);
-      clearShortlistBtn.addEventListener("click", function () {
-        saveShortlist([]);
-        syncShortlistUI(true);
-        notifyUser("Cleared My Activities shortlist.");
-      });
-
-      /* Mobile Navigation */
+      // ---- 4. Mobile Nav & Shortlist Drawer ----
       const navToggle = document.querySelector(".nav-toggle");
       const navMenu = document.getElementById("nav-menu");
-      navToggle.addEventListener("click", function () {
-        navMenu.classList.toggle("open");
-        navToggle.setAttribute("aria-expanded", String(navMenu.classList.contains("open")));
-      });
+      if (navToggle && navMenu) {
+        navToggle.addEventListener("click", function () {
+          const open = navToggle.getAttribute("aria-expanded") === "true";
+          navToggle.setAttribute("aria-expanded", String(!open));
+          navMenu.classList.toggle("open", !open);
+        });
+      }
 
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && !shortlistDrawer.hidden) {
-          closeDrawer();
+      const drawer = document.getElementById("shortlist-drawer");
+      const backdrop = document.getElementById("drawer-backdrop");
+      const openDrawerBtn = document.getElementById("open-shortlist-btn");
+      const closeDrawerBtn = document.getElementById("close-shortlist-btn");
+      const clearDrawerBtn = document.getElementById("clear-shortlist-btn");
+
+      function setDrawerOpen(isOpen) {
+        if (!drawer || !backdrop) return;
+        drawer.hidden = !isOpen;
+        backdrop.hidden = !isOpen;
+        if (openDrawerBtn) openDrawerBtn.setAttribute("aria-expanded", String(isOpen));
+        if (isOpen) syncShortlistUI();
+      }
+
+      if (openDrawerBtn) {
+        openDrawerBtn.addEventListener("click", function () {
+          setDrawerOpen(true);
+        });
+      }
+      if (closeDrawerBtn) {
+        closeDrawerBtn.addEventListener("click", function () {
+          setDrawerOpen(false);
+        });
+      }
+      if (backdrop) {
+        backdrop.addEventListener("click", function () {
+          setDrawerOpen(false);
+        });
+      }
+      if (clearDrawerBtn) {
+        clearDrawerBtn.addEventListener("click", function () {
+          setShortlistIds([]);
+          syncShortlistUI();
+          showToast("Cleared shortlist.");
+        });
+      }
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && drawer && !drawer.hidden) {
+          setDrawerOpen(false);
         }
       });
 
-      syncShortlistUI(false);
+      syncShortlistUI();
     })();
   </script>
 </body>
