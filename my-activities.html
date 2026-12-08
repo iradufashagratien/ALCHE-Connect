@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>My Activities | ALCHEConnect</title>
+
+    <meta name="description"
+          content="View and manage your saved campus activities.">
+
+    <!-- Shared team fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Roboto+Condensed:wght@400;500;700&family=Roboto:wght@400;500&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/member3.css">
+
+</head>
+
+<body class="browse-page">
+
+    <a class="skip-link" href="#main">
+        Skip to main content
+    </a>
+
+    <!-- Navigation -->
+    <header class="site-header">
+
+        <nav class="navbar" aria-label="Main navigation">
+
+            <a class="brand"
+               href="index.html"
+               aria-label="ALCHEConnect home">
+
+                ALCHE-Connect
+
+            </a>
+
+            <button class="nav-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="nav-menu">
+
+                <span class="nav-toggle-bar" aria-hidden="true"></span>
+                <span class="nav-toggle-bar" aria-hidden="true"></span>
+                <span class="nav-toggle-bar" aria-hidden="true"></span>
+
+                <span class="visually-hidden">Menu</span>
+
+            </button>
+
+            <ul class="nav-links" id="nav-menu">
+
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+
+                <li>
+                    <a href="explore.html">Explore</a>
+                </li>
+
+                <li>
+                    <a href="register.html">Register</a>
+                </li>
+
+                <li>
+                    <a href="about.html">About</a>
+                </li>
+
+                <li class="nav-actions-mobile">
+
+                    <a href="my-activities.html"
+                       aria-current="page">
+
+                        My Activities
+                        (<span class="interest-count-value">0</span>)
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+            <div class="nav-actions">
+
+                <a class="btn-interests"
+                   href="my-activities.html"
+                   aria-current="page">
+
+                    <span>My Activities</span>
+
+                    <span class="interest-badge interest-count-value"
+                          id="interest-count">
+                        0
+                    </span>
+
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- Main content -->
+    <main id="main" class="browse-main" tabindex="-1">
+
+        <section class="browse-intro">
+
+            <span class="section-kicker">
+                Your personal shortlist
+            </span>
+
+            <h1>My Activities</h1>
+
+            <p>
+                Keep track of your favourite campus activities
+                and manage the opportunities that interest you.
+            </p>
+
+        </section>
+
+        <!-- Number of saved activities -->
+        <p id="saved-count" role="status"></p>
+
+        <!-- JavaScript generates saved cards here -->
+        <div id="saved-grid" class="featured-grid"></div>
+
+        <!-- Empty shortlist message -->
+        <section id="empty-saved"
+                 class="browse-empty"
+                 hidden>
+
+            <h2>No saved activities yet</h2>
+
+            <p>
+                Discover campus activities and add your
+                favourites to your personal shortlist.
+            </p>
+
+            <a class="btn-primary-sm" href="explore.html">
+                Explore activities
+            </a>
+
+        </section>
+
+        <!-- Accessible feedback -->
+        <p id="action-status"
+           role="status"
+           class="action-status">
+        </p>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <p>
+            &copy; 2026 ALCHEConnect. A student project.
+            All activities and data are fictional.
+        </p>
+
+        <p class="credits">
+            Campus photo: team's own photograph.
+            Fonts: Google Fonts
+            (Playfair Display, Roboto Condensed, Roboto).
+        </p>
+
+    </footer>
+
+    <!-- JavaScript files -->
+    <script src="js/data.js" defer></script>
+    <script src="js/regex-utils.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/app.js" defer></script>
+
+</body>
+</html>

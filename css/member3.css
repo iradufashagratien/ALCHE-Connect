@@ -1,0 +1,300 @@
+
+/* =========================================
+   ALCHEConnect - Member 3
+   Browse, Details and Shortlist pages
+   Extends Member 1's home.css
+========================================= */
+
+
+/* =========================================
+   1. Navigation
+========================================= */
+
+.browse-page .site-header {
+    position: sticky;
+    top: 12px;
+    margin: 12px 28px 0;
+    left: auto;
+    right: auto;
+}
+
+.browse-page .navbar {
+    background: #E4E9F1;
+}
+
+.browse-page .btn-interests {
+    text-decoration: none;
+}
+
+
+/* =========================================
+   2. Main page layout
+========================================= */
+
+.browse-main {
+    max-width: 1240px;
+    min-height: 70vh;
+    margin: 0 auto;
+    padding: 48px 24px 64px;
+}
+
+.browse-intro {
+    margin-bottom: 30px;
+}
+
+.browse-main h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin: 8px 0;
+}
+
+.browse-intro p {
+    color: #5D6779;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   3. Search and filter controls
+========================================= */
+
+.browse-controls {
+    display: grid;
+
+    grid-template-columns: 2fr 1fr 1fr auto;
+
+    align-items: end;
+    gap: 16px;
+    padding: 22px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+}
+
+.browse-controls label {
+    display: grid;
+    gap: 6px;
+    font-weight: 700;
+    min-width: 0;
+}
+
+.browse-controls input,
+.browse-controls select {
+    width: 100%;
+    min-height: 44px;
+
+    padding: 10px;
+
+    font: inherit;
+
+    color: var(--navy);
+    background: #FFFFFF;
+
+    border: 1px solid #718096;
+    border-radius: 6px;
+}
+
+.browse-controls input:focus,
+.browse-controls select:focus {
+    outline: 3px solid #0A85C8;
+    outline-offset: 2px;
+}
+
+
+/* =========================================
+   4. Activity cards
+========================================= */
+
+.browse-main .activity-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.browse-main .activity-actions {
+    flex-wrap: wrap;
+}
+
+#result-count,
+#saved-count {
+    margin: 24px 0 18px;
+    color: #5D6779;
+    font-weight: 500;
+}
+
+.activity-schedule {
+    font-size: 0.9rem;
+    color: #5D6779;
+}
+
+
+/* =========================================
+   5. Search keyword highlighting
+========================================= */
+
+.browse-main mark {
+    background: #FFE39A;
+    color: #1B2540;
+    border-radius: 2px;
+}
+
+
+/* =========================================
+   6. Empty states
+========================================= */
+
+.browse-empty,
+.detail-panel {
+    padding: clamp(20px, 4vw, 40px);
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+
+    box-shadow: var(--shadow-card);
+}
+
+.browse-empty {
+    text-align: center;
+}
+
+.browse-empty h2 {
+    margin-bottom: 12px;
+    color: #1B2540;
+}
+
+.browse-empty p {
+    margin-bottom: 24px;
+    color: #5D6779;
+}
+
+
+/* =========================================
+   7. Details page
+========================================= */
+
+.browse-back {
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.detail-panel h1 {
+    margin-top: 16px;
+    margin-bottom: 20px;
+}
+
+.detail-panel p {
+    line-height: 1.8;
+}
+
+.detail-panel dl {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 12px;
+    margin: 28px 0;
+}
+
+.detail-panel dt {
+    font-weight: 700;
+    color: #1B2540;
+}
+
+.detail-panel dd {
+    margin: 0;
+    color: #5D6779;
+}
+
+.detail-panel .activity-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+
+/* =========================================
+   8. Accessible feedback
+========================================= */
+
+.action-status {
+    min-height: 1.5em;
+    margin-top: 20px;
+    color: #1B2540;
+}
+
+.browse-main [hidden] {
+    display: none !important;
+}
+
+.browse-main button:focus-visible,
+.browse-main a:focus-visible {
+    outline: 3px solid #0A85C8;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   9. Tablet responsiveness
+========================================= */
+
+@media (max-width: 960px) {
+
+    .browse-controls {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .browse-page .site-header {
+        margin-inline: 14px;
+    }
+
+}
+
+
+/* =========================================
+   10. Mobile responsiveness
+========================================= */
+
+@media (max-width: 600px) {
+
+    .browse-controls,
+    .detail-panel dl {
+        grid-template-columns: 1fr;
+    }
+
+    .browse-main {
+        padding: 28px 16px;
+    }
+
+    .browse-page .site-header {
+        margin-inline: 12px;
+    }
+
+    .browse-page .nav-actions {
+        display: none;
+    }
+
+    .detail-panel .activity-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+}
+
+
+/* =========================================
+   11. Reduced-motion accessibility
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .browse-page *,
+    .browse-page *::before,
+    .browse-page *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
