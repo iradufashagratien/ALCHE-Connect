@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Register your interest in ALCHEConnect campus activities.">
+
+    <title>Register Interest | ALCHEConnect</title>
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="css/home.css">
+
+    <!-- Registration form stylesheet -->
+    <style>
+        .registration-section {
+            max-width: 650px;
+            margin: 140px auto 60px;
+            padding: 35px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(27, 37, 64, 0.12);
+        }
+
+        .registration-section h1 {
+            margin-top: 0;
+            font-size: 2rem;
+        }
+
+        .registration-section p {
+            color: #5d6779;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 700;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font: inherit;
+        }
+
+        .form-group input:focus {
+            outline: 3px solid #e0a534;
+            outline-offset: 2px;
+        }
+
+        .form-group input[aria-invalid="true"] {
+            border: 2px solid #c62828;
+        }
+
+        .error-message {
+            display: block;
+            margin-top: 5px;
+            color: #c62828;
+            font-size: 0.95rem;
+        }
+
+        #form-success {
+            color: #176b36;
+            font-weight: 700;
+            margin-top: 18px;
+        }
+
+        @media (max-width: 600px) {
+            .registration-section {
+                margin: 110px 16px 40px;
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+
+            <a class="brand" href="index.html">ALCHE-Connect</a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="explore.html">Explore</a></li>
+                <li><a href="my-activities.html">My Activities</a></li>
+                <li><a href="register.html" aria-current="page">Register</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main id="main">
+
+        <section class="registration-section">
+
+            <h1>Register Your Interest</h1>
+
+            <p>
+                Enter your details below to register your interest
+                in joining ALCHEConnect campus activities.
+            </p>
+
+            <form id="registration-form" novalidate>
+
+                <div class="form-group">
+                    <label for="full-name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="full-name"
+                        name="fullName"
+                        placeholder="e.g. James Kiongo"
+                        aria-describedby="name-error"
+                        autocomplete="name"
+                        required
+                    >
+
+                    <small id="name-error"
+                        class="error-message"
+                        aria-live="polite"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="institutional-email">
+                        Institutional Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="institutional-email"
+                        name="email"
+                        placeholder="e.g. james@alustudent.com"
+                        aria-describedby="email-error"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <small id="email-error"
+                        class="error-message"
+                        aria-live="polite"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="student-id">Student ID</label>
+
+                    <input
+                        type="text"
+                        id="student-id"
+                        name="studentId"
+                        placeholder="Enter your 10-digit ID"
+                        inputmode="numeric"
+                        maxlength="10"
+                        aria-describedby="id-error"
+                        required
+                    >
+
+                    <small id="id-error"
+                        class="error-message"
+                        aria-live="polite"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="cohort">Cohort</label>
+
+                    <input
+                        type="text"
+                        id="cohort"
+                        name="cohort"
+                        placeholder="e.g. Feb2026 or OCT2027"
+                        aria-describedby="cohort-error"
+                        required
+                    >
+
+                    <small id="cohort-error"
+                        class="error-message"
+                        aria-live="polite"></small>
+                </div>
+
+                <button type="submit" class="btn btn-blue">
+                    Register Interest
+                </button>
+
+                <p id="form-success"
+                    role="status"
+                    aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 ALCHEConnect. A student project.</p>
+        <p>All activities and registration data are fictional.</p>
+    </footer>
+
+    <!-- Registration validation JavaScript -->
+    <script src="register.js"></script>
+
+</body>
+</html>
