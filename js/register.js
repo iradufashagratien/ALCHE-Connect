@@ -114,6 +114,12 @@ document.addEventListener("DOMContentLoaded", function () {
     form.addEventListener("submit", function (event) {
         event.preventDefault();
 
+        // Hide any previous success message.
+        if (successMessage) {
+            successMessage.textContent = "";
+            successMessage.classList.remove("show");
+        }
+
         let allValid = true;
         let firstInvalidField = null;
 
@@ -129,15 +135,15 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
 
+        // Stop if at least one field is invalid.
         if (!allValid) {
-            if (successMessage) {
-                successMessage.textContent = "";
+            if (firstInvalidField) {
+                firstInvalidField.focus();
             }
-
-            firstInvalidField.focus();
             return;
         }
 
+        // Display successful registration confirmation.
         if (successMessage) {
             if (activity) {
                 successMessage.textContent =
@@ -150,6 +156,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
 
+        // Clear the form after successful validation.
         form.reset();
 
         fields.forEach(function (field) {
