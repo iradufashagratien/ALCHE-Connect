@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Explore | ALCHEConnect</title>
+
+    <meta name="description"
+          content="Discover campus clubs, workshops and student activities at ALCHEConnect.">
+
+    <!-- Shared team fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Roboto+Condensed:wght@400;500;700&family=Roboto:wght@400;500&display=swap"
+          rel="stylesheet">
+
+    <!-- Member 1's shared stylesheet -->
+    <link rel="stylesheet" href="css/home.css">
+
+    <!-- Member 3's stylesheet -->
+    <link rel="stylesheet" href="css/member3.css">
+</head>
+
+<body class="browse-page">
+
+    <a class="skip-link" href="#main">
+        Skip to main content
+    </a>
+
+    <!-- Navigation -->
+    <header class="site-header">
+
+        <nav class="navbar" aria-label="Main navigation">
+
+            <a class="brand" href="index.html"
+               aria-label="ALCHEConnect home">
+                ALCHE-Connect
+            </a>
+
+            <button class="nav-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="nav-menu">
+
+                <span class="nav-toggle-bar" aria-hidden="true"></span>
+                <span class="nav-toggle-bar" aria-hidden="true"></span>
+                <span class="nav-toggle-bar" aria-hidden="true"></span>
+
+                <span class="visually-hidden">Menu</span>
+
+            </button>
+
+            <ul class="nav-links" id="nav-menu">
+
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+
+                <li>
+                    <a href="explore.html" aria-current="page">
+                        Explore
+                    </a>
+                </li>
+
+                <li>
+                    <a href="register.html">Register</a>
+                </li>
+
+                <li>
+                    <a href="about.html">About</a>
+                </li>
+
+                <li class="nav-actions-mobile">
+                    <a href="my-activities.html">
+                        My Activities
+                        (<span class="interest-count-value">0</span>)
+                    </a>
+                </li>
+
+            </ul>
+
+            <div class="nav-actions">
+
+                <a class="btn-interests" href="my-activities.html">
+
+                    <span>My Activities</span>
+
+                    <span class="interest-badge interest-count-value"
+                          id="interest-count">
+                        0
+                    </span>
+
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- Main content -->
+    <main id="main" class="browse-main" tabindex="-1">
+
+        <!-- Page introduction -->
+        <section class="browse-intro">
+
+            <span class="section-kicker">
+                Discover campus life
+            </span>
+
+            <h1>Explore Activities</h1>
+
+            <p>
+                Find your community, explore your interests,
+                and discover exciting opportunities on campus.
+            </p>
+
+        </section>
+
+        <!-- Search, filter and sorting controls -->
+        <section aria-label="Activity search and filters">
+
+            <form id="filters"
+                  class="browse-controls"
+                  role="search">
+
+                <label for="keyword">
+                    Search activities
+
+                    <input type="search"
+                           id="keyword"
+                           placeholder="Try C++ or debate">
+                </label>
+
+                <label for="category">
+                    Category
+
+                    <select id="category">
+                        <option value="">All categories</option>
+                    </select>
+                </label>
+
+                <label for="sort">
+                    Sort by
+
+                    <select id="sort">
+
+                        <option value="default">
+                            Default order
+                        </option>
+
+                        <option value="az">
+                            Title: A–Z
+                        </option>
+
+                        <option value="za">
+                            Title: Z–A
+                        </option>
+
+                    </select>
+
+                </label>
+
+                <button type="reset" class="btn-save">
+                    Clear filters
+                </button>
+
+            </form>
+
+            <!-- Live results counter -->
+            <p id="result-count" role="status"></p>
+
+            <!-- JavaScript generates activity cards here -->
+            <div id="activity-grid" class="featured-grid"></div>
+
+            <!-- Empty search results -->
+            <div id="empty-results"
+                 class="browse-empty"
+                 hidden>
+
+                <h2>No matching activities</h2>
+
+                <p>
+                    Try another keyword or clear your filters.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Accessible feedback -->
+        <p id="action-status"
+           role="status"
+           class="action-status">
+        </p>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <p>
+            &copy; 2026 ALCHEConnect. A student project.
+            All activities and data are fictional.
+        </p>
+
+        <p class="credits">
+            Campus photo: team's own photograph.
+            Fonts: Google Fonts
+            (Playfair Display, Roboto Condensed, Roboto).
+        </p>
+
+    </footer>
+
+    <!-- Member 2's JavaScript -->
+    <script src="js/data.js" defer></script>
+    <script src="js/regex-utils.js" defer></script>
+
+    <!-- Member 3's JavaScript -->
+    <script src="js/catalog.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/app.js" defer></script>
+
+</body>
+</html>
