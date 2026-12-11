@@ -1,0 +1,11 @@
+# Design Rationale
+
+ALCHEConnect was designed as a lightweight student services portal for incoming students who need to discover extracurricular opportunities quickly. The information architecture separates discovery, details, registration, saved activities and project information across six pages. This division keeps individual tasks clear: users search on Explore, inspect one opportunity on Details, return to My Activities, and use Register Interest only after choosing an activity.
+
+The visual system uses a restrained navy, white and gold palette inspired by institutional branding, with Playfair Display for headings and Roboto for interface text. Rounded cards and consistent navigation reduce cognitive load and allow repeated content patterns to remain familiar. The team selected a glass-effect navigation bar to add visual depth without obscuring page content. Large search controls and clear call-to-action buttons support first-time users on both desktop and mobile.
+
+Responsive behaviour uses Flexbox and Grid with breakpoints at 960px and 600px. At medium widths the navigation and content grids adapt to fewer columns; at narrow widths navigation becomes a toggle menu and cards stack or use a two-column team layout. Visible focus styles, semantic landmarks, labels, live regions and skip navigation provide keyboard and screen-reader support.
+
+The JavaScript data model keeps one fictional activity dataset in `js/data.js`. Search and filtering operate on that data instead of duplicating card markup in HTML. Regular expressions provide case-insensitive matching, whitespace normalisation and validation. Search input is escaped before a `RegExp` is constructed, so punctuation such as `C++`, `(AI)`, and `UI/UX` remains searchable rather than becoming an invalid expression. Matching text is highlighted by creating `<mark>` nodes and assigning `text.textContent`, preventing raw HTML injection.
+
+Form validation is intentionally local and transparent. Fields use institutional-style patterns for email and student ID, and errors identify the specific issue beside the relevant control. Submission never sends or persists personal data. The selected activity is passed in the details URL and displayed above the form. The shortlist uses `localStorage` separately, because saving an activity and expressing interest are different actions.
