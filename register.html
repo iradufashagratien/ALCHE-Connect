@@ -99,59 +99,25 @@
             background: #e6f7ec;
             border: 1px solid #8bd4a5;
             font-weight: 700;
-            margin-top: 20px;
-            padding: 15px;
-            border-radius: 8px;
+            margin-top: 18px;
         }
 
-        #form-success.show {
-            display: block;
+        .selected-activity {
+            margin: 0 0 24px;
+            padding: 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #f4f7fb;
         }
 
-        /* Navigation counter */
-        .interest-count-value {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+        .selected-activity h2 {
+            margin: 0 0 6px;
+            color: #1b2540;
+            font-size: 1.25rem;
         }
 
-        /* Navigation layout */
-        .nav-actions {
-            display: flex;
-            align-items: center;
-        }
-
-        .nav-actions-mobile {
-            display: none;
-        }
-
-        .nav-actions .btn-interests {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-        }
-
-        .visually-hidden {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border: 0;
-        }
-
-        @media (max-width: 960px) {
-            .nav-actions {
-                display: none;
-            }
-
-            .nav-actions-mobile {
-                display: block;
-            }
+        .selected-activity p {
+            margin: 4px 0;
         }
 
         @media (max-width: 600px) {
@@ -254,9 +220,18 @@
             <h1>Register Your Interest</h1>
 
             <p>
-                Enter your details below and select the campus activity
-                you are interested in joining.
+                Enter your details below to register your interest
+                in joining ALCHEConnect campus activities.
             </p>
+
+            <section id="selected-activity"
+                     class="selected-activity"
+                     aria-labelledby="selected-activity-title">
+                <h2 id="selected-activity-title">Selected activity</h2>
+                <p id="selected-activity-details">
+                    Loading the activity...
+                </p>
+            </section>
 
             <form id="registration-form" novalidate>
 
@@ -419,8 +394,11 @@
 
     </footer>
 
-    <!-- Registration Validation JavaScript -->
-    <script src="register.js"></script>
+    <!-- Registration validation JavaScript -->
+    <script src="js/data.js"></script>
+    <script src="js/regex-utils.js"></script>
+    <script src="js/catalog.js"></script>
+    <script src="js/register.js"></script>
 
     <!-- Navigation Counter and Mobile Menu -->
     <script>
