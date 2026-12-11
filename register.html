@@ -73,6 +73,24 @@
             margin-top: 18px;
         }
 
+        .selected-activity {
+            margin: 0 0 24px;
+            padding: 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #f4f7fb;
+        }
+
+        .selected-activity h2 {
+            margin: 0 0 6px;
+            color: #1b2540;
+            font-size: 1.25rem;
+        }
+
+        .selected-activity p {
+            margin: 4px 0;
+        }
+
         @media (max-width: 600px) {
             .registration-section {
                 margin: 110px 16px 40px;
@@ -112,6 +130,15 @@
                 Enter your details below to register your interest
                 in joining ALCHEConnect campus activities.
             </p>
+
+            <section id="selected-activity"
+                     class="selected-activity"
+                     aria-labelledby="selected-activity-title">
+                <h2 id="selected-activity-title">Selected activity</h2>
+                <p id="selected-activity-details">
+                    Loading the activity...
+                </p>
+            </section>
 
             <form id="registration-form" novalidate>
 
@@ -209,6 +236,9 @@
     </footer>
 
     <!-- Registration validation JavaScript -->
+    <script src="js/data.js"></script>
+    <script src="js/regex-utils.js"></script>
+    <script src="js/catalog.js"></script>
     <script src="js/register.js"></script>
 
 </body>

@@ -2,10 +2,35 @@
 document.addEventListener("DOMContentLoaded", function () {
     const form = document.getElementById("registration-form");
     const successMessage = document.getElementById("form-success");
+    const selectedTitle = document.getElementById("selected-activity-title");
+    const selectedDetails = document.getElementById("selected-activity-details");
 
     if (!form) {
         console.error("Registration form not found. Check its ID.");
         return;
+    }
+
+    const parameters = new URLSearchParams(window.location.search);
+    const activityId = parameters.get("id");
+    const activity = typeof CATALOG !== "undefined"
+        ? CATALOG.find(item => item.id === activityId)
+        : null;
+
+    if (activity) {
+        selectedTitle.textContent = activity.title;
+        selectedDetails.textContent =
+            activity.category + " | " +
+            activity.schedule + " | " +
+            activity.venue;
+    } else {
+        selectedTitle.textContent = "No activity selected";
+        selectedDetails.textContent = "Choose an activity from ";
+
+        const exploreLink = document.createElement("a");
+        exploreLink.href = "explore.html";
+        exploreLink.textContent = "Explore Activities";
+        selectedDetails.appendChild(exploreLink);
+        selectedDetails.appendChild(document.createTextNode("."));
     }
 
     const fields = [
@@ -114,8 +139,15 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         if (successMessage) {
-            successMessage.textContent =
-                "Your registration details have been validated successfully!";
+            if (activity) {
+                successMessage.textContent =
+                    "Your interest in " + activity.title +
+                    " has been validated locally. No details were sent or submitted.";
+            } else {
+                successMessage.textContent =
+                    "Your registration details have been validated locally. " +
+                    "No data was sent or submitted.";
+            }
         }
 
         form.reset();
