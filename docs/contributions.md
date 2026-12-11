@@ -1,12 +1,16 @@
 # Individual Contribution Statements
 
-Each member must review these statements and add any work not represented here before final submission. Representative commits are links to the repository history.
-
 ## Gratien Iradufasha
 
-I created the Home (`index.html`) and About (`about.html`) pages and led the overall UI design for ALCHEConnect. My work included designing the visual style, page layout, hero section, featured activities, team presentation, navigation and responsive styling so the portal would feel consistent across its pages. I also contributed to integrating the team’s work, including merging feature branches and resolving issues found while connecting the registration flow. Representative commits include [1cd89e2](https://github.com/iradufashagratien/ALCHE-Connect/commit/1cd89e2), [d824842](https://github.com/iradufashagratien/ALCHE-Connect/commit/d824842), [0ba3c67](https://github.com/iradufashagratien/ALCHE-Connect/commit/0ba3c67), and [248f1bb](https://github.com/iradufashagratien/ALCHE-Connect/commit/248f1bb).
+### Gratien Iradufasha — Home, About, and Overall UI Design
 
-I aimed to make the interface welcoming and straightforward for incoming students. I used consistent colours, typography, spacing and reusable page patterns, while ensuring the Home and About pages presented the project purpose and team clearly. During integration, I checked navigation and relative asset paths and helped align the forms and activity pages with the overall design. I can explain the design decisions, page structure, responsive styling and my integration work in the group walkthrough. Before submission, I will verify the deployed pages at desktop and mobile widths and replace remaining evidence placeholders with the final links.
+I created the Home page (`index.html`) and About page (`about.html`) and led the overall UI design for ALCHEConnect. I designed the page layouts and visual style, including the Home page’s hero, campus highlights, featured activities, calls to action, and navigation. On the About page, I created the team presentation, credits, and contact-section layout. I also worked on shared styling to keep the pages visually consistent and responsive across screen sizes.
+
+I contributed to integrating the team’s work by merging feature branches and checking that navigation and page links connected correctly. I helped resolve issues found during integration and refined the interface as the project developed. My main contribution was the page structure, visual design, and styling; the core regex search, shortlist logic, and form validation were implemented by other team members. In the walkthrough, I will explain my design decisions and demonstrate the Home and About pages.
+
+**Representative commits:** [1cd89e2](https://github.com/iradufashagratien/ALCHE-Connect/commit/1cd89e2), [d824842](https://github.com/iradufashagratien/ALCHE-Connect/commit/d824842), [0ba3c67](https://github.com/iradufashagratien/ALCHE-Connect/commit/0ba3c67), [248f1bb](https://github.com/iradufashagratien/ALCHE-Connect/commit/248f1bb).
+
+**Related merged PRs:** [#3](https://github.com/iradufashagratien/ALCHE-Connect/pull/3), [#5](https://github.com/iradufashagratien/ALCHE-Connect/pull/5), [#6](https://github.com/iradufashagratien/ALCHE-Connect/pull/6), [#7](https://github.com/iradufashagratien/ALCHE-Connect/pull/7), [#8](https://github.com/iradufashagratien/ALCHE-Connect/pull/8), [#12](https://github.com/iradufashagratien/ALCHE-Connect/pull/12).
 
 ## Florence Dushime
 
